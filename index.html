@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andaaz Se | Traditional Recipes</title>
+  <link rel="icon" type="image/webp" href="chef-logo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="#home" aria-label="Andaaz Se home" data-page="home">
+      <img class="brand-mark" src="chef-logo.webp" alt="Andaaz Se chef logo">
+      <span class="brand-name">Andaaz Se</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-link active" type="button" data-page="home">Home</button>
+      <button class="nav-link" type="button" data-page="upload">Upload</button>
+      <button class="nav-link" type="button" data-page="how">How to Use</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page active" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">🍲 Preserving traditions, one recipe at a time</div>
+          <h1 id="home-title">Convert Traditional Recipes into Digital Recipes</h1>
+          <p>Upload or record your recipe in your language and get a structured recipe with ingredients, quantities and step-by-step cooking instructions.</p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" data-page="upload">
+              <span aria-hidden="true">↥</span> Upload Audio
+            </button>
+            <button class="primary-btn record-home-btn" type="button" id="homeRecordBtn">
+              <span aria-hidden="true">●</span> Record Audio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-wrap">
+        <div class="section-inner">
+          <h2 class="section-heading">Keep Family Recipes Alive</h2>
+          <p class="section-subtitle">Traditional recipes carry memories, stories and generations of knowledge. Andaaz Se helps preserve them in a simple digital format.</p>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-icon">🎙️</div>
+              <h3>Capture Your Voice</h3>
+              <p>Upload an audio recording or record a recipe directly using your device microphone.</p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon">🥕</div>
+              <h3>Organize Ingredients</h3>
+              <p>Turn spoken cooking instructions into a clear, structured recipe format.</p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon">📖</div>
+              <h3>Preserve Tradition</h3>
+              <p>Keep the recipes and cooking knowledge passed down through your family.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="upload" aria-labelledby="upload-title">
+      <div class="panel">
+        <div class="eyebrow">🎧 Share a traditional recipe</div>
+        <h1 id="upload-title">Upload Your Recipe Audio</h1>
+        <p class="panel-intro">Choose an audio file containing your recipe, or record your voice. You can select common audio formats such as MP3, WAV, M4A and WebM.</p>
+
+        <div class="upload-area">
+          <div class="upload-symbol">☁️</div>
+          <h3>Select an audio file</h3>
+          <p>Choose a recipe recording from your device.</p>
+
+          <input
+            class="file-input"
+            id="audioFile"
+            type="file"
+            accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.webm,audio/*"
+          >
+
+          <button class="primary-btn" type="button" id="chooseFile">↥ Choose Audio</button>
+          <span class="file-name" id="fileName">No file selected</span>
+        </div>
+
+        <div class="upload-actions">
+          <button class="secondary-btn" type="button" id="recordBtn">● Start Recording</button>
+          <button class="secondary-btn" type="button" id="stopBtn" disabled>■ Stop Recording</button>
+        </div>
+
+        <div class="status" id="uploadStatus" role="status" aria-live="polite"></div>
+
+        <audio id="audioPreview" controls style="display:none;width:100%;margin-top:10px"></audio>
+
+        <div class="generate-wrap">
+          <button class="primary-btn generate-btn" type="button" id="generateBtn" disabled>✦ Generate</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="generation" aria-labelledby="generation-title">
+      <div class="panel generation-panel">
+
+        <div class="generation-animation" aria-hidden="true">
+          <div class="audio-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <h1 id="generation-title">Processing your recipe...</h1>
+
+        <div class="processing-steps">
+          <div class="processing-step" id="step1">
+            <span class="step-check">✓</span>
+            <span>Uploading your recipe audio</span>
+          </div>
+
+          <div class="processing-step" id="step2">
+            <span class="step-check">✓</span>
+            <span>Understanding your language</span>
+          </div>
+
+          <div class="processing-step" id="step3">
+            <span class="step-check">✓</span>
+            <span>Converting speech into text</span>
+          </div>
+
+          <div class="processing-step" id="step4">
+            <span class="step-check">✓</span>
+            <span>Extracting ingredients and quantities</span>
+          </div>
+
+          <div class="processing-step" id="step5">
+            <span class="step-check">✓</span>
+            <span>Preparing your digital recipe</span>
+          </div>
+        </div>
+
+        <p class="generation-note" id="generationStatus">
+          Please wait while we prepare your recipe.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- RESULT PAGE -->
+    <section class="page inner-page" id="result" aria-labelledby="recipeName">
+      <div class="result-container">
+
+        <div class="result-layout">
+
+          <!-- LEFT SIDE -->
+          <div class="result-left">
+
+            <div class="recipe-image-wrap">
+              <img
+                id="recipeImage"
+                class="recipe-image"
+                src=""
+                alt="Generated recipe"
+              >
+              <div class="recipe-image-placeholder" id="recipeImagePlaceholder">
+                🍲
+              </div>
+            </div>
+
+            <div class="recipe-image-caption">
+              <strong>AI Generated Image</strong>
+              <span>Image source details will appear here</span>
+            </div>
+
+            <div class="recipe-rating">
+              <span class="rating-label">⭐ Rating</span>
+              <div class="rating-stars" id="ratingStars" aria-label="Rate this recipe">
+                <button type="button" class="rating-star" data-rating="1" aria-label="1 star">★</button>
+                <button type="button" class="rating-star" data-rating="2" aria-label="2 stars">★</button>
+                <button type="button" class="rating-star" data-rating="3" aria-label="3 stars">★</button>
+                <button type="button" class="rating-star" data-rating="4" aria-label="4 stars">★</button>
+                <button type="button" class="rating-star" data-rating="5" aria-label="5 stars">★</button>
+              </div>
+            </div>
+
+            <div class="recipe-servings">
+              <span>🍽️ Servings</span>
+              <strong id="servings">—</strong>
+            </div>
+
+            <div class="result-action-buttons">
+              <button class="result-action-btn" type="button" id="savePdfBtn">
+                <span>🖨️</span>
+                <span>Print</span>
+              </button>
+
+              <button class="result-action-btn" type="button" id="shareRecipeBtn">
+                <span>↗</span>
+                <span>Share Recipe</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="result-right">
+
+            <div class="recipe-overview">
+              <h1 id="recipeName">Recipe Name</h1>
+              <p id="recipeDescription">Your recipe description will appear here.</p>
+            </div>
+
+            <div class="recipe-time-details">
+
+              <div class="time-item">
+                <span>Duration</span>
+                <strong id="durationTime">—</strong>
+              </div>
+
+              <div class="time-item">
+                <span>Process time</span>
+                <strong id="cookTime">—</strong>
+              </div>
+
+              <div class="time-item">
+                <span>Preparation time</span>
+                <strong id="prepTime">—</strong>
+              </div>
+
+            </div>
+
+            <!-- RECIPE INFORMATION TABS -->
+            <div class="recipe-information">
+
+              <h2>Recipe Information</h2>
+
+              <div class="recipe-tabs" role="tablist" aria-label="Recipe information">
+
+                <button
+                  class="recipe-tab active"
+                  type="button"
+                  id="ingredientsTab"
+                  data-recipe-tab="ingredients"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="ingredientsContent"
+                >
+                  <span class="tab-icon">☷</span>
+                  <span>Ingredients</span>
+                </button>
+
+                <button
+                  class="recipe-tab"
+                  type="button"
+                  id="stepsTab"
+                  data-recipe-tab="steps"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="stepsContent"
+                >
+                  <span class="tab-icon">♨</span>
+                  <span>Step by Step</span>
+                </button>
+
+                <button
+                  class="recipe-tab"
+                  type="button"
+                  id="healthTab"
+                  data-recipe-tab="health"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="healthContent"
+                >
+                  <span class="tab-icon">♡</span>
+                  <span>Health</span>
+                </button>
+
+                <button
+                  class="recipe-tab"
+                  type="button"
+                  id="tipsTab"
+                  data-recipe-tab="tips"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="tipsContent"
+                >
+                  <span class="tab-icon">♧</span>
+                  <span>Tips</span>
+                </button>
+
+              </div>
+
+              <div class="recipe-tab-content">
+
+                <!-- INGREDIENTS -->
+                <div
+                  class="tab-panel active"
+                  id="ingredientsContent"
+                  role="tabpanel"
+                  aria-labelledby="ingredientsTab"
+                >
+                  <h3>Ingredients checklist</h3>
+                  <ul class="ingredient-list" id="ingredientList"></ul>
+                </div>
+
+                <!-- STEP BY STEP -->
+                <div
+                  class="tab-panel"
+                  id="stepsContent"
+                  role="tabpanel"
+                  aria-labelledby="stepsTab"
+                  hidden
+                >
+                  <h3>Step-by-step cooking process</h3>
+                  <div class="instruction-list" id="instructionList"></div>
+                </div>
+
+                <!-- HEALTH -->
+                <div
+                  class="tab-panel"
+                  id="healthContent"
+                  role="tabpanel"
+                  aria-labelledby="healthTab"
+                  hidden
+                >
+                  <h3>Health Information</h3>
+
+                  <div class="health-grid">
+
+                    <div class="health-card health-advantages">
+                      <h4>Advantages</h4>
+                      <ul id="healthAdvantages">
+                        <li>Health benefits will appear here.</li>
+                      </ul>
+                    </div>
+
+                    <div class="health-card health-disadvantages">
+                      <h4>Disadvantages</h4>
+                      <ul id="healthDisadvantages">
+                        <li>Possible dietary concerns will appear here.</li>
+                      </ul>
+                    </div>
+
+                  </div>
+
+                  <div class="nutrition-card">
+                    <h4>Calories and Nutrition</h4>
+                    <div class="nutrition-list" id="nutritionList">
+                      <p>Nutrition information will appear here.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TIPS -->
+                <div
+                  class="tab-panel"
+                  id="tipsContent"
+                  role="tabpanel"
+                  aria-labelledby="tipsTab"
+                  hidden
+                >
+                  <h3>Cooking and Health Tips</h3>
+
+                  <div class="tips-content">
+                    <h4>Cooking Tips</h4>
+                    <ul id="tipsList"></ul>
+                  </div>
+
+                  <div class="tips-content">
+                    <h4>Storage and Serving Tips</h4>
+                    <ul id="servingTipsList"></ul>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="secondary-btn" type="button" id="newRecipeBtn">
+            ↻ Create Another Recipe
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOW TO USE PAGE -->
+    <section class="page inner-page" id="how" aria-labelledby="how-title">
+      <div class="section-inner">
+        <h1 class="how-heading" id="how-title">How to Use <strong style="font-weight:900">Andaaz Se</strong></h1>
+        <p class="how-subtitle">Follow these simple steps to get started with preserving your traditional recipes.</p>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Record or Upload</h3>
+            <p>Open the Upload page. Choose an existing recipe audio file or use the record option to capture your voice.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Submit Your Recipe</h3>
+            <p>Check that you have selected the correct recording. Click Generate to process your recording and create your digital recipe.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Get a Digital Recipe</h3>
+            <p>The result is a structured recipe with ingredients, quantities and step-by-step cooking instructions.</p>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:32px">
+          <button class="primary-btn" type="button" data-page="upload">Go to Upload ↗</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-mark" src="chef-logo.webp" alt="Andaaz Se chef logo">
+          <span class="footer-brand-name">Andaaz Se</span>
+        </div>
+
+        <p class="footer-description">AI-powered preservation of traditional home-cooked recipes, straight from the voices that taught us.</p>
+      </div>
+
+      <div>
+        <h2>Contact Us</h2>
+
+        <div class="contact-list">
+          <a class="contact-link" href="mailto:AndaazSe2026@gmail.com">
+            <span class="contact-icon">✉</span>
+            <span>AndaazSe2026@gmail.com</span>
+          </a>
+
+          <a class="contact-link" href="https://Andaazse.com" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon">◎</span>
+            <span>Andaazse.com</span>
+          </a>
+
+          <div class="contact-line">
+            <span class="contact-icon">⌖</span>
+            <span>Hyderabad, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">© 2026 Andaaz Se. All Rights Reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
